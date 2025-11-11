@@ -1,0 +1,159 @@
+import React, { useState } from "react";
+import { User, Search } from "lucide-react";
+import { motion } from "framer-motion";
+
+// Light theme version of the same layout/content
+// - White card, subtle borders/shadows
+// - High-contrast text
+// - Refined hover/focus states for light UI
+
+export default function Signup() {
+  const [selected, setSelected] = useState(null); // "candidate" | "recruiter" | null
+
+  const options = [
+    {
+      key: "candidate",
+      title: "Sign up as a Candidate",
+      desc: "Compete, learn, and apply for jobs and internships",
+      Icon: User,
+    },
+    {
+      key: "recruiter",
+      title: "Sign up as a Recruiter",
+      desc: "Host competitions, hire talent, and offer career opportunities",
+      Icon: Search,
+    },
+  ];
+
+  const handleContinue = () => {
+    if (!selected) return;
+    // TODO: Replace with your navigation or submit logic
+    // e.g., navigate(`/signup/${selected}`) or open a modal
+    alert(`Continuing as: ${selected}`);
+  };
+
+  return (
+    <div className="min-h-screen w-full bg-slate-50 text-slate-900 flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="w-full max-w-5xl"
+      >
+        <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200 md:grid-cols-2">
+          {/* Left */}
+          <div className="relative hidden md:flex flex-col items-center justify-center p-10 bg-gradient-to-br from-indigo-50 via-sky-50 to-fuchsia-50">
+            <div className="absolute inset-0 -z-10 pointer-events-none">
+              <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-indigo-200/40 blur-3xl" />
+              <div className="absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-fuchsia-200/40 blur-3xl" />
+            </div>
+
+            <motion.span
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.15, duration: 0.4 }}
+              className="text-4xl font-black tracking-tight text-violet-600"
+            >
+              IamHR
+            </motion.span>
+            <p className="mt-3 text-center text-sm text-slate-600 max-w-xs">
+              Join Unstop and find your dream job or recruit talented
+              candidates.
+            </p>
+          </div>
+
+          {/* Right */}
+          <div className="p-6 sm:p-8 md:p-10">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              Create a new account
+            </h1>
+            <p className="mt-2 text-slate-600 text-sm sm:text-base">
+              Choose how you want to get started
+            </p>
+
+            <div
+              className="mt-6 space-y-4"
+              role="radiogroup"
+              aria-label="Sign up type"
+            >
+              {options.map(({ key, title, desc, Icon }) => {
+                const active = selected === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setSelected(key)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected(key);
+                      }
+                    }}
+                    className={[
+                      "w-full text-left rounded-xl border transition-all",
+                      "focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                      active
+                        ? "border-indigo-300 bg-indigo-50"
+                        : "border-slate-200 hover:border-slate-300 hover:bg-slate-50",
+                      "p-5 sm:p-6",
+                    ].join(" ")}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div
+                        className={[
+                          "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg",
+                          active ? "bg-indigo-100" : "bg-slate-100",
+                          "ring-1 ring-slate-200",
+                        ].join(" ")}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h2 className="text-base sm:text-lg font-medium leading-6">
+                          {title}
+                        </h2>
+                        <p className="mt-1 text-sm text-slate-600 max-w-prose">
+                          {desc}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p className="text-sm text-slate-700">
+                Already have an account?{" "}
+                <a
+                  href="#login"
+                  className="font-medium text-indigo-700 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+                >
+                  Login
+                </a>
+              </p>
+
+              <motion.button
+                whileTap={{ scale: 0.98 }}
+                onClick={handleContinue}
+                disabled={!selected}
+                className={[
+                  "inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold",
+                  "shadow-sm ring-1 ring-inset",
+                  selected
+                    ? "bg-indigo-600 text-white ring-indigo-500 hover:bg-indigo-600/90"
+                    : "bg-slate-200 text-slate-500 ring-slate-200 cursor-not-allowed",
+                  "transition-colors",
+                ].join(" ")}
+              >
+                Continue
+              </motion.button>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
